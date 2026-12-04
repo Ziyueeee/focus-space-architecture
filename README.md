@@ -2,13 +2,21 @@
 
 可交互的 Focus Space 架构与生成原则 demo。
 
-版本：**v009 · 2026-12-04**
+版本：**v010 · 2026-12-04**
+
+发布约定：仅在用户明确要求上线时提交并推送；本地编辑不自动发布。
 
 ## 修改原则
 
 [查看原则文档](PRINCIPLES.md) · [直接编辑](https://github.com/Ziyueeee/focus-space-architecture/edit/main/PRINCIPLES.md)
 
 `PRINCIPLES.md` 是界面原则的唯一内容来源。提交到 `main` 后 GitHub Pages 自动发布，刷新 demo 即可读取最新内容；无需改 JavaScript。格式说明在文档末尾。
+
+## v010 · 2026-12-04
+
+- 加入 Contextual Synthesis、Single Spotlight 和 Action Composition，完善优先级替换、重新评估与意图传递。
+- 补充 Experience Pattern-guided Generation，包含五条规则及 Reusable Intelligence, Adaptive Experience 核心原则。
+- 完整同步 Markdown、页面展示与整组复制。
 
 ## v009 · 2026-12-04
 

@@ -50,19 +50,33 @@
 
 **Contextual Spotlight**
 
-由 Agent 根据当前 Context、State、时机及用户需求，主动突出此刻最值得用户关注的信息或交互，并参与跨 Focus 的全局注意力分配。
+由 Agent 基于完整的 Focus Context、State、时机及用户需求，主动突出此刻最值得用户关注的信息或交互，并参与跨 Focus 的全局注意力分配。
 
 ### Attention-driven
 
-由 Agent 判断当前最值得用户关注的内容，而非展示所有未完成事项。
+由 Agent 判断当前最值得用户关注的内容，而非展示所有未完成事项。Active UI 的目的是降低用户主动寻找信息和判断下一步行动的成本，而非将所有待处理事项交给用户。
 
 ### Contextual & Timely
 
 可呈现提醒、建议、重要变化、成果或下一步行动，不要求用户必须回复。根据现实情境与时间变化判断合适的呈现时机。
 
+### Contextual Synthesis
+
+基于完整 Focus Context 综合生成有意义的 Active UI，而非针对每个缺失字段或待决策事项分别生成卡片。
+
+具有共同目标、依赖关系或操作路径的事项应尽可能整合呈现。综合 Context 不等于展示全部 Context，避免为了合并而牺牲信息清晰度。
+
+### Single Spotlight
+
+单个 Focus 内同时最多呈现一个 Active UI，不采用 Stack 形式。若多个独立事项无法合理整合，则优先呈现当前最值得关注的一项，其余事项在后台保留并等待重新评估。
+
+首页允许来自不同 Focus 的 Active UI 以 Stack / List 形式聚合，单个 Focus 同时最多贡献一个 Active UI。
+
 ### Priority-aware
 
-根据紧迫性、影响程度、情境相关性、即时使用价值及用户偏好动态评估优先级。优先级随 Context、State 和时间变化，而非固定不变。
+根据紧迫性、影响程度、情境相关性、即时使用价值及用户偏好动态评估优先级。
+
+优先级随 Context、State 和时间变化，而非固定不变。新的高优先级事项可替换当前 Spotlight，但应避免打断用户正在进行的操作，并保留未完成的交互状态。
 
 ### Cross-focus Attention
 
@@ -74,7 +88,41 @@
 
 ### Selective & Ephemeral
 
-默认保持 Quiet；根据情境出现、更新或消退。记录用户反馈与历史曝光，避免重复打扰；已解决、失效或被暂缓的内容应及时更新或退出相应展示区域。
+默认保持 Quiet；根据情境出现、更新或消退。记录用户反馈与历史曝光，避免重复打扰。
+
+当前 Active UI 被处理、关闭、暂缓或失效后，重新评估是否有其他值得呈现的内容，而非自动推进固定队列。没有足够呈现价值的事项时，保持 Quiet。
+
+Active UI 不限制用户的操作顺序，用户仍可通过 Persistent UI 或 Chat 自由推进其他事项。
+
+### Action Composition
+
+根据 Active UI 的沟通目的决定是否需要交互，以及采用何种交互形式。
+
+选项应基于已有 Context，具有明确、不同且有实际价值的用户意图。避免重复询问、模糊选项及不必要的选择，使用户能够预判操作结果。
+
+不强制提供 CTA，不规定固定选项数量。
+
+### Experience Pattern-guided Generation
+
+根据 Active UI 的沟通目的、用户意图及当前 Context，优先参考经过设计验证的 Experience Patterns，生成具有实际使用价值的 GenUI。
+
+Experience Patterns 应定义适用情境、所需 Context、信息层级、推荐组件组合、核心操作、交互反馈及生命周期。
+
+- 优先使用能够降低用户理解、判断和操作成本的成熟交互模式。
+- 根据具体 Context 调整组件组合、内容及操作，不强制套用固定布局。
+- 当用户调整条件时，尽可能实时反馈其对目标、计划或结果的影响。
+- 当已有 Pattern 不适用时，允许 AI 使用通用组件自由组合。
+- 缺少必要数据或系统能力时，采用合理的 Fallback，不生成无法实现的交互。
+
+Experience Patterns 按通用用户需求与交互情境组织，而非按具体业务领域预设。
+
+**核心原则：Reusable Intelligence, Adaptive Experience.**
+
+### Actionable when needed
+
+当前 GenUI 足以完成操作时，直接执行或更新状态；需要进一步探索、比较、生成或多轮协作时，拉起 Contextual Chat，并自动传递对应的用户意图、关联对象及相关 Context，无需用户重复输入。
+
+自动传递的意图不得超出用户操作所表达的范围。操作结果同步至对应 Focus Memory 和相关 UI，并重新评估 Active UI 的呈现价值。
 
 ### Spatial Constraint
 
@@ -83,10 +131,6 @@ Active UI 应保持紧凑，优先呈现关键信息与核心操作，避免过�
 - 在 Focus Detail 中，理想高度为页面可用视口的 1/3 以内，最大不得超过 2/3，根据内容自然适配，不强制填满。
 - 在首页 Active UI List 中，采用更紧凑的表达形式，以适应跨 Focus 的信息浏览。
 - 当内容超出空间限制时，优先提炼关键信息，通过 Progressive Disclosure 或 Contextual Chat 承载更多内容与复杂交互。
-
-### Actionable when needed
-
-支持直接操作，或展开带有 Context 的 Chat 进行深入讨论。操作结果同步至对应 Focus Memory 和相关 UI。
 
 > **Agent brings what matters into focus.**
 
