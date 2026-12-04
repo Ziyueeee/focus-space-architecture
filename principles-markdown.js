@@ -1,6 +1,6 @@
 (function(root){
   'use strict';
-  const keys={'00':'generation','01':'active','02':'persistent'};
+  const keys={'00':'generation','01':'active','02':'persistent','03':'chat'};
   const escape=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   function inline(value){
     const text=String(value),pattern=/`([^`]+)`|\*\*([^*]+)\*\*|\[([^\]]+)\]\(([^\s)]+)\)|\*([^*]+)\*/g;
@@ -41,7 +41,7 @@
     return items.map(block=>block.type==='paragraph'?plain(block.text):block.items.map((text,i)=>`${block.ordered?`${i+1}.`:'-'} ${plain(text)}`).join('\n')).join('\n\n');
   }
   function parse(markdown){
-    const sections={};let section=null,rule=null,header=[];
+    const sections={};let section=null,rule=null,header=[],footer=[];
     function finishRule(){
       if(!rule)return;
       const content=blocks(rule.lines);
@@ -59,14 +59,15 @@
       if(!subtitle)throw new Error(`分区 ${section.n} 缺少加粗副标题`);
       section.title=subtitle[1];
       section.desc=header.slice(header.findIndex(l=>l.trim())+1).join('\n').trim();
+      if(footer.join('\n').trim())section.footer=footer.join('\n').trim();
       if(!section.desc||!section.rule||!section.principles.length)throw new Error(`分区 ${section.n} 内容不完整`);
-      section=null;header=[];
+      section=null;header=[];footer=[];
     }
     for(const raw of String(markdown).replace(/^\uFEFF/,'').replace(/\r\n?/g,'\n').split('\n')){
       const line=raw.trim();
       if(/^##\s/.test(line)){
         finishSection();
-        const match=line.match(/^##\s+(00|01|02)\s*[·.:：-]\s*(.+)$/);
+        const match=line.match(/^##\s+(00|01|02|03)\s*[·.:：-]\s*(.+)$/);
         if(match){const key=keys[match[1]];if(sections[key])throw new Error(`分区 ${match[1]} 重复`);section=sections[key]={n:match[1],name:plain(match[2]),title:'',desc:'',principles:[],rule:''};}
         continue;
       }
@@ -79,7 +80,7 @@
         finishRule();const text=line.replace(/^>\s?/,'').replace(/^\*\*(.+)\*\*$/,'$1');
         section.rule+=(section.rule?'\n':'')+text;continue;
       }
-      if(rule)rule.lines.push(raw);else if(!section.rule)header.push(raw);
+      if(rule)rule.lines.push(raw);else if(!section.rule)header.push(raw);else footer.push(raw);
     }
     finishSection();
     for(const key of Object.values(keys))if(!sections[key])throw new Error(`缺少分区 ${key}`);

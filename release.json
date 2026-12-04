@@ -1,16 +1,15 @@
 {
-  "version": "v008",
-  "releaseDate": "2026-11-25",
-  "summary": "原则由 Markdown 统一维护，文档编辑后同步到页面与整组复制。",
+  "version": "v009",
+  "releaseDate": "2026-12-04",
+  "summary": "Chat 原则更新为完整 Chat Interaction Contract，独立由 Markdown 维护。",
   "changes": [
-    "新增 PRINCIPLES.md，完整保留三组 25 条原则及子规则。",
-    "页面和整组复制统一读取 Markdown；Chat 关联随文档同步。",
-    "顶部新增原则文档入口，支持在 GitHub 直接编辑提交。",
-    "增加加载与失败重试状态，移除重复的 JS 原则副本。"
+    "Chat 新增独立 Markdown 分区，完整展示 11 条规则及 18 个列表项。",
+    "保留核心原则与结语，整组复制覆盖全部内容。",
+    "保持现有线框、示例及其他三组原则。"
   ],
   "runtimeFiles": {
-    "PRINCIPLES.md": "f31b08879ad4c700aebb8759e53acb58ee54f8bb6046cf8c60bbdabb88d2f1a9",
-    "app.js": "cc38712dadade3f18de2f7520730218088bb58a12e08bbe9216e3e926c168006",
+    "PRINCIPLES.md": "32b11faa9bc242a4b591ea7be04d74b19b84054f1e2f291243275ab190cdb6c4",
+    "app.js": "8ebb33a37d18e84e1ccc6118704978e02f584179c21157f6fb0d908c8b267a66",
     "focus-model.js": "96a55cd63b1db0b5178cb26c39534300ce7e12953296bebd1e300c42a4a0a36a",
     "fonts/400.ttf": "49fc7a44a881a98f189b40798bf9b38ffea11108caf004a3e75eedb11a50019f",
     "fonts/500.ttf": "9c0558d1843443aac9c713fa6fbce18b18bda4fdd4a5491f79e519496f89cfc8",
@@ -18,9 +17,9 @@
     "generation/contract.js": "ea1da8da5232fbc7c71e40f0f8469f9654b28f66ddccff58b978f0060537df96",
     "generation/few-shot-examples.js": "3911fd37e7385e2c5551c2080780a25e05d542213e5ea95a8f90f965b56d3d3d",
     "generation/focus-schema.json": "417fc85790c232da402f9f812d16900598d7d53c7894ab393d26457435aa4e6d",
-    "index.html": "ea61e31b5373cd8088e4253e9bc971e4e0f3b64efadb124604deb8e497ae6aea",
+    "index.html": "e0259c67bc2cf95509e00e2c05f5bb863af0b0aa235a388198a7166145964623",
     "natural-tokens.css": "a44bf68feb2a36a96e2fa759802eff84fb107c51c7fdfdac7ca4464c8586c467",
-    "principles-markdown.js": "f79df372e4932b44af5511142f1329622f67eaddcd048305e99023b75a3f677a",
+    "principles-markdown.js": "38aaf9ea17f7b79b962e8716cfb36f6d7cb3b05eaf44d8ff7d9937ea7a62f7ff",
     "renovation-view.js": "cc8958500a3789e3487af445160b323feb2ec48076cd0975c893de95d88471f3",
     "style.css": "d992ba9d641b798a297cbce39a90372481f3771149efeb3b5ed29068b3fa03b5"
   }

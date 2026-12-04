@@ -2,13 +2,19 @@
 
 可交互的 Focus Space 架构与生成原则 demo。
 
-版本：**v008 · 2026-11-25**
+版本：**v009 · 2026-12-04**
 
 ## 修改原则
 
 [查看原则文档](PRINCIPLES.md) · [直接编辑](https://github.com/Ziyueeee/focus-space-architecture/edit/main/PRINCIPLES.md)
 
 `PRINCIPLES.md` 是界面原则的唯一内容来源。提交到 `main` 后 GitHub Pages 自动发布，刷新 demo 即可读取最新内容；无需改 JavaScript。格式说明在文档末尾。
+
+## v009 · 2026-12-04
+
+- Chat 新增独立 Markdown 分区，完整展示 11 条规则及 18 个列表项。
+- 保留核心原则与结语，整组复制覆盖全部内容。
+- 保持现有线框、示例及其他三组原则。
 
 ## v008 · 2026-11-25
 

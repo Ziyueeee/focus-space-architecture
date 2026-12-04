@@ -86,8 +86,6 @@ Active UI 应保持紧凑，优先呈现关键信息与核心操作，避免过�
 
 ### Actionable when needed
 
-<!-- chat -->
-
 支持直接操作，或展开带有 Context 的 Chat 进行深入讨论。操作结果同步至对应 Focus Memory 和相关 UI。
 
 > **Agent brings what matters into focus.**
@@ -128,13 +126,9 @@ Active UI 应保持紧凑，优先呈现关键信息与核心操作，避免过�
 
 ### 6. User-controlled Structure
 
-<!-- chat -->
-
 用户可通过 Chat 或直接操作增加、移除、调整组件；AI 可根据需求或 Focus 阶段变化提出结构调整建议，但需用户确认。
 
 ### 7. Bidirectional Editing
-
-<!-- chat -->
 
 Chat 和直接操作均可修改组件数据，并保持同步。
 
@@ -144,10 +138,94 @@ Chat 和直接操作均可修改组件数据，并保持同步。
 
 > **Intent-driven Generation, At-a-glance Understanding, Stable Structure, Evolving Content.**
 
+## 03 · Chat Interaction Contract
+
+**Conversational Interaction Layer**
+
+Chat 是 Focus 中承载连续沟通、探索、决策、生成与执行的协作空间。与 Active UI、Persistent UI 共享底层 Focus Memory、Context、State 和交互历史。用户既可以通过自然语言主动发起协作，也可以通过 GenUI 中的直接操作进入 Chat。
+
+### 1. Intent-based Routing
+
+根据用户在 GenUI 中的操作意图决定交互路径。当前界面足以完成操作时，直接执行或更新状态；需要进一步探索、比较、生成、执行或多轮决策时，拉起 Contextual Chat 继续协作。避免不必要的界面切换。
+
+### 2. Intent Handoff
+
+用户在 Active UI 或 Persistent UI 中点击的选项及 CTA，可直接作为 Chat Input。拉起 Chat 时自动传递并提交对应的用户意图，同时继承相关 Focus Context、来源对象、已选条件及交互状态，无需用户重复输入。自动传递的意图不得超出用户操作所表达的范围。
+
+### 3. Response Composition
+
+根据当前交互意图选择最合适的回复形式：
+
+- **Text**：解释、回答与开放式讨论。
+- **Question / Input**：补充关键事实或条件。
+- **Selection / Form**：选择方案或收集结构化信息。
+- **Visual GenUI**：呈现数据、关系、地图及方案比较。
+- **Artifact**：生成可独立访问、编辑和持续使用的成果。
+- **Agent Work**：执行任务，呈现工作进展、授权请求及执行结果。
+
+允许多种回复形式组合，优先选择交互成本最低、最有助于用户理解和操作的表达方式，不强制使用 GenUI。
+
+### 4. Progressive Disclosure
+
+优先在 Chat 内完成简单的信息理解与操作。需要更大空间的复杂比较、地图、编辑或独立成果，通过 Expanded GenUI 或 Artifact Workspace 承载，并保留原有交互上下文。
+
+### 5. Contextual Anchoring
+
+Chat 保留来源界面、关联对象及返回锚点。关闭 Chat 后自然返回原有情境，并呈现最新状态；原对象已解决或失效时，返回相关 Focus 或有效详情。Chat 中产生的结果同步至对应对象及视图。
+
+### 6. Background Continuity
+
+Chat 与 Agent Work 拥有独立的生命周期。关闭 Chat 不等于停止生成或取消工作。在 Runtime 支持及用户授权范围内，未完成的工作继续运行，结果按内容性质保存和呈现。
+
+- **Close**：离开当前交互界面，不主动中断工作。
+- **Stop**：停止正在进行且可中断的生成或工作，保留已有进展。
+- **Cancel**：取消尚未完成的操作，不等于撤销已经发生的现实行为。
+
+等待用户输入或授权的工作保持等待，不擅自继续执行。
+
+### 7. Content Routing & Persistence
+
+根据内容性质及持续使用价值决定其归属，而非根据内容在哪里生成决定。
+
+- **Context & State**：事实、条件、偏好及决定写入 Focus Memory，并更新相关视图。
+- **Artifacts**：网页、文档、方案及其他具有持续使用价值的成果，保存为独立对象并关联当前 Focus。
+- **Agent Work**：执行任务、监控、自动化及其进展与结果，由独立的工作生命周期维护。
+- **Interaction History**：讨论、解释、临时比较及有意义的协作过程保留在交互历史中。
+
+同一个对象可在 Chat、Active UI 和 Persistent UI 中以不同形式呈现，保持数据同步，不重复创建独立对象。
+
+### 8. Selective Surfacing
+
+内容保存、界面呈现与主动提醒是三个独立的判断。
+
+- 普通回复与临时讨论保留在 Chat。
+- 新事实与决定自动更新已有 Persistent UI。
+- 新生成的 Artifact 保存并关联 Focus，优先通过已有视图或相关对象提供访问入口。
+- 新增 Persistent UI 组件或改变界面结构，遵循用户控制原则。
+- 值得用户关注的成果、变化、待回答问题或执行阻塞，根据 Attention Rules 生成 Active UI，并判断是否冒泡至首页。
+
+用户关闭 Chat 后产生的新内容，同样遵循上述规则，不强制拉起 Chat，也不自动将所有结果转化为 Active UI。
+
+### 9. Interaction Resumption
+
+保留未完成的输入、选择、编辑、授权及工作状态。用户重新进入 Chat 时能够自然接续此前的协作，无需重复输入或重新生成已有成果。
+
+### 10. Selective History
+
+保留有意义的沟通、发现、决定与执行结果。Active UI 的更新或消退不等于相关信息丢失，但不将所有 UI 操作、数据更新及系统事件机械转化为 Chat 消息。
+
+### 11. Shared Resolution
+
+无论用户通过 Chat、Active UI 还是 Persistent UI 完成操作、决策或生成，所有有效结果均写回同一份 Focus Memory，并同步更新相关对象、工作状态及界面。
+
+> **核心原则：One Interaction, Shared State, Multiple Surfaces.**
+
+Direct when sufficient. Conversational when needed. Continuous beyond Chat.
+
 ## 编辑方式
 
 在 GitHub 中点击上方「编辑此文档」，修改后提交到 `main`。GitHub Pages 发布完成后，打开或刷新 Demo，页面与整组复制都会读取最新内容。
 
-可直接修改标题、正文、核心原则和列表，也可以增加、移除或调整三级标题下的规则。保留三组二级标题的编号 `00`、`01`、`02`；各组开头的加粗行是副标题，结尾引用块是核心原则。标记 `<!-- chat -->` 的规则同时用于 Chat 说明，请在改名或调整顺序时保留标记。
+可直接修改标题、正文、核心原则和列表，也可以增加、移除或调整三级标题下的规则。保留四组二级标题的编号 `00`、`01`、`02`、`03`；各组开头的加粗行是副标题，结尾引用块是核心原则，引用块后的段落作为结语。Chat 说明独立读取 `03` 分区。
 
 支持普通段落、加粗、斜体、行内代码、链接和一级列表。GitHub 上提交的版本才会更新公开网页；只修改电脑里的文件时，请先提交并推送。

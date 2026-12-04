@@ -23,7 +23,7 @@ const copyTimers=new WeakMap();
 const copyIcon='<svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="7" y="7" width="9" height="10" rx="1.6"/><path d="M12 4V3H3v10h1" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 function copyButton(text,label='复制原则'){const id=copyTexts.push(text)-1;return `<button class="copy-button" data-copy="${id}" aria-label="${escape(label)}" title="${escape(label)}">${copyIcon}</button>`;}
 function principleText(item){return [Markdown.plain(item[0]),Markdown.blocksText(item.blocks)].filter(Boolean).join('\n');}
-function groupText(group,numbered=false){return [Markdown.plain(group.title),Markdown.plain(group.desc),...group.principles.map((item,i)=>(numbered?`${i+1}. `:'')+principleText(item)),Markdown.plain(group.rule)].filter(Boolean).join('\n\n');}
+function groupText(group,numbered=false){return [Markdown.plain(group.title),Markdown.plain(group.desc),...group.principles.map((item,i)=>(numbered?`${i+1}. `:'')+principleText(item)),Markdown.plain(group.rule),group.footer&&Markdown.plain(group.footer)].filter(Boolean).join('\n\n');}
 function normalizeRegion(key){return key==='facts'||key==='decision'?'persistent':key;}
 async function copyPrinciple(button){
  const text=copyTexts[Number(button.dataset.copy)];if(typeof text!=='string')return;
@@ -56,7 +56,7 @@ function principleList(items,numbered=false){
 }
 
 function structureDetail(key){
- if(key==='chat'){const items=[...sections.active.principles,...sections.persistent.principles].filter(item=>item.chat);return `<h2 class="detail-title copyable-title">Chat${copyButton(['Chat',...items.map(principleText)].join('\n\n'),'复制本组原则')}</h2>${principleList(items)}`;}
+ if(key==='chat'){const s=sections.chat;return `<h2 class="detail-title copyable-title">${Markdown.inline(s.name)}${copyButton([Markdown.plain(s.name),groupText(s,true)].join('\n\n'),'复制本组原则')}</h2><p class="detail-description"><strong>${Markdown.inline(s.title)}</strong></p><p class="detail-description">${Markdown.inline(s.desc)}</p>${principleList(s.principles,true)}<p class="rule-note"><strong>${Markdown.inline(s.rule)}</strong></p>${s.footer?`<p class="detail-description">${Markdown.inline(s.footer)}</p>`:''}`;}
  const s=sections[key];return `<div class="detail-kicker"><span class="number-badge">${s.n}</span>${Markdown.inline(s.name)}</div><h2 class="detail-title copyable-title">${Markdown.inline(s.title)}${copyButton([Markdown.plain(s.name),groupText(s,key==='generation'),...(s.groups||[]).map(group=>groupText(group))].filter(Boolean).join('\n\n'),'复制本组原则')}</h2><p class="detail-description">${Markdown.inline(s.desc)}</p>${key==='persistent'?'<h3 class="rules-heading">核心规则</h3>':''}${principleList(s.principles,key==='generation'||key==='persistent')}${s.rule?`<p class="rule-note">${key==='generation'||key==='active'?`<strong>${Markdown.inline(s.rule)}</strong>`:`核心原则：${Markdown.inline(s.rule)}`}</p>`:''}${(s.groups||[]).map(group=>`<section class="definition-section" aria-labelledby="definition-${group.id}"><h3 id="definition-${group.id}">${escape(group.title)}</h3><p class="detail-description">${escape(group.desc)}</p>${principleList(group.principles)}${group.rule?`<p class="rule-note">${escape(group.rule)}</p>`:''}</section>`).join('')}`;
 }
 function renderSelection(){

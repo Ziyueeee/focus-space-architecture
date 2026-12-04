@@ -1,7 +1,7 @@
 const test=require('node:test');
 const assert=require('node:assert/strict');
 const Markdown=require('../principles-markdown.js');
-const fixture=['00','01','02'].map(n=>`## ${n} · Section ${n}
+const fixture=['00','01','02','03'].map(n=>`## ${n} · Section ${n}
 
 **Subtitle ${n}**
 
@@ -41,8 +41,19 @@ test('renaming and inserting rules keeps Chat references tied to Markdown marker
 
 test('rejects incomplete and duplicate sections instead of silently displaying stale content',()=>{
  assert.throws(()=>Markdown.parse(fixture.replace('## 02 · Section 02','## Notes')),/缺少分区/);
+ assert.throws(()=>Markdown.parse(fixture.replace('## 03 · Section 03','## Notes')),/缺少分区 chat/);
  assert.throws(()=>Markdown.parse(fixture+'\n\n'+fixture),/重复/);
  assert.throws(()=>Markdown.parse(fixture.replace('**Subtitle 00**','Subtitle 00')),/副标题/);
+});
+
+test('Chat keeps paragraphs after lists and its separate closing sentence',()=>{
+ const document=fixture.replace('> **Core 03.**','Paragraph after the list.\n\n> **Core 03.**\n\nClosing sentence.\n\n## Editing\n\nNot part of the contract.');
+ const chat=Markdown.parse(document).chat;
+ assert.deepEqual(chat.principles[0].blocks.map(b=>b.type),['paragraph','paragraph','list','paragraph']);
+ assert.equal(chat.footer,'Closing sentence.');
+ assert.equal(chat.rule,'Core 03.');
+ assert.ok(Markdown.blocksText(chat.principles[0].blocks).includes('Paragraph after the list.'));
+ assert.ok(!chat.footer.includes('Not part'));
 });
 
 test('renders text formatting and safe links without executing HTML or unsafe URLs',()=>{
