@@ -52,6 +52,8 @@
 
 由 Agent 基于完整的 Focus Context、State、时机及用户需求，主动突出此刻最值得用户关注的信息或交互，并参与跨 Focus 的全局注意力分配。
 
+[查看 Active UI 交互图谱](https://ziyueeee.github.io/active-ui-wireframes/)
+
 ### Attention-driven
 
 由 Agent 判断当前最值得用户关注的内容，而非展示所有未完成事项。Active UI 的目的是降低用户主动寻找信息和判断下一步行动的成本，而非将所有待处理事项交给用户。
@@ -100,7 +102,7 @@ Active UI 不限制用户的操作顺序，用户仍可通过 Persistent UI 或 
 
 选项应基于已有 Context，具有明确、不同且有实际价值的用户意图。避免重复询问、模糊选项及不必要的选择，使用户能够预判操作结果。
 
-不强制提供 CTA，不规定固定选项数量。
+每个 Active UI 提供 2–4 个有实际价值的可见 CTA，具体分类、数量、层级与路由遵循下方 CTA Rules。
 
 ### Experience Pattern-guided Generation
 
@@ -133,6 +135,63 @@ Active UI 应保持紧凑，优先呈现关键信息与核心操作，避免过�
 - 当内容超出空间限制时，优先提炼关键信息，通过 Progressive Disclosure 或 Contextual Chat 承载更多内容与复杂交互。
 
 > **Agent brings what matters into focus.**
+
+### Active UI · CTA Rules
+
+#### 1. Action-oriented
+
+Active UI 基于当前 Context 为用户提供有价值的推进机会，而非单纯传递信息。不具备有效推进价值的信息，默认更新 Persistent UI，不生成 Active UI。
+
+#### 2. CTA Classification
+
+CTA 根据用户意图分为 Content Actions 和 Attention Actions。
+
+**Content Actions — 推进事项**
+
+- **Direct Action：** 用户意图明确，已有 Context 足以完成操作时，直接执行、反馈结果并更新 State。例如发送消息、确认出发时间。
+- **Collaborative Action：** 需要进一步探索、讨论、补充信息或决策时，唤起 Contextual Chat。例如探索赏樱地点、比较候选日期。
+- **Delegated Action：** 用户希望 AI 生成成果或执行复杂工作时，启动 Agent Work，根据协作、授权及进展展示需求决定是否唤起 Chat。例如生成 PPT、制作视频。
+
+**Attention Actions — 管理注意力**
+
+- **Dismiss：** 关闭当前 Active UI，避免针对同一事项重复提醒，不默认改变底层 Focus State。
+- **Defer：** 暂缓处理当前事项，在指定时间或条件下重新评估并触发 Active UI。
+
+若用户明确决定跳过某个事项（Skip），则属于 Content Action，需要更新对应 Focus State，而非仅关闭提醒。
+
+#### 3. CTA Quantity & Composition
+
+- 每个 Active UI 至少提供 2 个、至多提供 4 个可见 CTA。
+- 根据已有 Context 覆盖当前情境下具有实际价值的用户意图，确保用户拥有直接推进、进一步协作或暂不处理的合理入口。
+- 用户始终拥有不推进当前事项的选择。
+- 不强制同时提供所有 Action 类型，不为满足数量要求生成重复、无效或语义模糊的选项。
+- 当候选项超过 4 个时，优先通过 Selection、List 或 Contextual Chat 承载。
+
+#### 4. Action Hierarchy
+
+- 存在明确推荐行动时，突出 Primary Action。
+- 多个操作具有同等价值时，采用平等的视觉层级，不强制推荐。
+- 根据操作性质和重要程度选择 Primary、Secondary 或 Tertiary Button。
+- Attention Actions 通常采用较低的视觉权重，避免干扰核心操作。
+
+#### 5. Intent-based Routing
+
+- 当前 GenUI 足以完成操作时，优先直接执行或更新状态。
+- 需要进一步协作时，唤起 Contextual Chat，自动传递并提交对应的用户意图、关联对象及相关 Context。
+- 即使多个 CTA 进入相同的 Chat，也应根据各自的 Intent 生成不同的后续体验。
+- 是否唤起 Chat 取决于用户的协作需求，而非是否需要调用 Tool。
+- 涉及现实世界影响的操作，根据风险及已有授权判断是否需要用户确认。
+- 自动传递及执行的意图不得超出 CTA 所表达的范围。
+
+#### 6. State Update & Attention Re-evaluation
+
+- 操作过程中提供明确的交互反馈，包括执行中、成功、失败及等待用户介入等状态。
+- 操作结果同步至 Shared Focus Memory、Persistent UI 及其他相关界面。
+- 操作完成后，根据最新 Context 和 State 重新评估当前 Active UI，决定保留、更新、替换或消退。
+- 不强制唤起下一张 Active UI，避免将 Active UI 演变为连续的任务队列。
+- 没有值得用户介入的事项时，保持 Quiet。
+
+> **Anticipate the intent. Minimize the effort. Preserve user choice.**
 
 ## 02 · Persistent UI
 
@@ -208,6 +267,8 @@ Chat 是 Focus 中承载连续沟通、探索、决策、生成与执行的协�
 - **Agent Work**：执行任务，呈现工作进展、授权请求及执行结果。
 
 允许多种回复形式组合，优先选择交互成本最低、最有助于用户理解和操作的表达方式，不强制使用 GenUI。
+
+涉及范围调整和方案选择时，可以在同一次 Chat 协作中衔接用户请求、生成反馈、结构化选择和推荐结果。赏樱中，点击「调整时间范围」等同在 Chat 发出请求。助手先显示生成中的反馈，再在回复中给出带当前范围的日历。用户点选或拖动起止日期，提交后继续在 Chat 查看新推荐。确认具体日期后回到来源 Focus，并同步对应的时间信息。关闭 Chat 后可继续此前的选择。
 
 ### 4. Progressive Disclosure
 

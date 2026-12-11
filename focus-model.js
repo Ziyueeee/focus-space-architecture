@@ -35,6 +35,8 @@
    if(m.memory.state.attentionEnabled&&get('kitchenReviewPending'))active={kind:'attention',message:'厨房橱柜尺寸需要复核',action:'确认尺寸已复核'};
   }else view={summary:{headline:m.goal,ready:0,total:0},details:{},scene:null};
   if(proposal)active={kind:'structure',message:`增加「${e.addition.title}」区域？`,action:'查看建议'};
+  const gate=m.memory.state.attentionGate;
+  if(active.kind==='attention'&&gate?.message===active.message&&(gate.choice==='dismiss'||gate.until>Date.now()))active={kind:'quiet',message:'Quiet'};
   return {...view,active};
  }
  class FocusStore{
@@ -52,6 +54,18 @@
    c[key]={value,status:value===null||value==='unknown'?'unknown':'confirmed',source};this.current.memory.revision++;this.current.events.push({kind:'memory',key,source});this.persist();}
   updateRoom(roomId,value,source='direct'){const room=this.current.schema.persistent.components.find(c=>c.type==='renovation-scene')?.layout.objects.find(r=>r.id===roomId);if(!room)throw new Error('Unknown room');this.patch(room.binding,value,source);this.patch('lastUpdate',`${room.name}装修进度更新为 ${value===null?'待确认':value+'%'}`,source);}
   setAttention(enabled){this.current.memory.state.attentionEnabled=!!enabled;this.current.memory.revision++;this.persist();}
+  manageAttention(choice,now=Date.now()){
+   if(!['dismiss','defer'].includes(choice))throw new Error('Unknown attention action');
+   const active=derive({...this.current,proposal:null}).active;if(active.kind!=='attention')return;
+   this.current.memory.state.attentionGate={choice,message:active.message,until:choice==='defer'?now+3600000:null};
+   this.current.events.push({kind:'attention',choice,at:now});this.persist();
+  }
+  reevaluateAttention(){delete this.current.memory.state.attentionGate;this.setAttention(true);}
+  saveCollaboration(session,focusId=this.current.id){
+   if(focusId===this.current.id){this.current.memory.state.ctaSession=clone(session);this.persist();return;}
+   const saved=clone(this.cache[focusId]);saved.memory.state.ctaSession=clone(session);this.cache[focusId]=saved;
+   try{this.storage?.setItem(STORE_PREFIX+focusId,JSON.stringify(saved));}catch{this.persistence='session';}
+  }
   resolveAttention(){if(this.current.id==='proposal')this.patch('playbackReady',true,'direct');else{this.patch('kitchenReviewPending',false,'direct');this.patch('lastUpdate','厨房橱柜尺寸已复核','direct');}}
   propose(){const e=Examples[this.current.id];if(this.current.schema.persistent.components.some(c=>c.id===e.addition.id))return;this.current.proposal={status:'pending',component:clone(e.addition)};this.persist();}
   reject(){if(this.current.proposal)this.current.proposal.status='rejected';this.persist();}

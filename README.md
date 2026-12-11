@@ -2,15 +2,28 @@
 
 可交互的 Focus Space 架构与生成原则 demo。
 
-版本：**v010 · 2026-12-04**
+版本：**v011 · 2026-12-11**
 
 发布约定：仅在用户明确要求上线时提交并推送；本地编辑不自动发布。
+
+## CTA 交互
+
+线框及示例增加 CTA；新增 Active UI · CTA Rules 六条。示例支持完成、关闭、暂缓和带 Context 的协作，清单与工作为本地模拟。后续修改仍需用户明确要求后再发布。
+
+SDK 版本、样式作用范围和重建方式见 [vendor/README.md](vendor/README.md)。设计结构参考：[Alert with Action Buttons](https://21st.dev/@sean0205/components/alert-with-action-buttons)，保留当前项目视觉。
 
 ## 修改原则
 
 [查看原则文档](PRINCIPLES.md) · [直接编辑](https://github.com/Ziyueeee/focus-space-architecture/edit/main/PRINCIPLES.md)
 
 `PRINCIPLES.md` 是界面原则的唯一内容来源。提交到 `main` 后 GitHub Pages 自动发布，刷新 demo 即可读取最新内容；无需改 JavaScript。格式说明在文档末尾。
+
+## v011 · 2026-12-11
+
+- 线框展示 CTA 层级，示例支持完成、带上下文协作、暂缓和关闭提醒。
+- 新增六条 CTA Rules，明确 2–4 个 CTA、动作分类、层级、路由与状态同步。
+- Active UI 介绍增加交互图谱链接；规则与整组复制同步。
+- 接入本地 UI SDK Button/Dialog，协作与清单生成仍为本地模拟。
 
 ## v010 · 2026-12-04
 

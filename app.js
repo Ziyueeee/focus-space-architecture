@@ -57,7 +57,7 @@ function principleList(items,numbered=false){
 
 function structureDetail(key){
  if(key==='chat'){const s=sections.chat;return `<h2 class="detail-title copyable-title">${Markdown.inline(s.name)}${copyButton([Markdown.plain(s.name),groupText(s,true)].join('\n\n'),'复制本组原则')}</h2><p class="detail-description"><strong>${Markdown.inline(s.title)}</strong></p><p class="detail-description">${Markdown.inline(s.desc)}</p>${principleList(s.principles,true)}<p class="rule-note"><strong>${Markdown.inline(s.rule)}</strong></p>${s.footer?`<p class="detail-description">${Markdown.inline(s.footer)}</p>`:''}`;}
- const s=sections[key];return `<div class="detail-kicker"><span class="number-badge">${s.n}</span>${Markdown.inline(s.name)}</div><h2 class="detail-title copyable-title">${Markdown.inline(s.title)}${copyButton([Markdown.plain(s.name),groupText(s,key==='generation'),...(s.groups||[]).map(group=>groupText(group))].filter(Boolean).join('\n\n'),'复制本组原则')}</h2><p class="detail-description">${Markdown.inline(s.desc)}</p>${key==='persistent'?'<h3 class="rules-heading">核心规则</h3>':''}${principleList(s.principles,key==='generation'||key==='persistent')}${s.rule?`<p class="rule-note">${key==='generation'||key==='active'?`<strong>${Markdown.inline(s.rule)}</strong>`:`核心原则：${Markdown.inline(s.rule)}`}</p>`:''}${(s.groups||[]).map(group=>`<section class="definition-section" aria-labelledby="definition-${group.id}"><h3 id="definition-${group.id}">${escape(group.title)}</h3><p class="detail-description">${escape(group.desc)}</p>${principleList(group.principles)}${group.rule?`<p class="rule-note">${escape(group.rule)}</p>`:''}</section>`).join('')}`;
+ const s=sections[key];return `<div class="detail-kicker"><span class="number-badge">${s.n}</span>${Markdown.inline(s.name)}</div><h2 class="detail-title copyable-title">${Markdown.inline(s.title)}${copyButton([Markdown.plain(s.name),groupText(s,key==='generation'),...(s.groups||[]).map(group=>groupText(group,group.numbered))].filter(Boolean).join('\n\n'),'复制本组原则')}</h2><p class="detail-description">${Markdown.inline(s.desc)}</p>${key==='persistent'?'<h3 class="rules-heading">核心规则</h3>':''}${principleList(s.principles,key==='generation'||key==='persistent')}${s.rule?`<p class="rule-note">${key==='generation'||key==='active'?`<strong>${Markdown.inline(s.rule)}</strong>`:`核心原则：${Markdown.inline(s.rule)}`}</p>`:''}${(s.groups||[]).map(group=>`<section class="definition-section" aria-labelledby="definition-${group.id}"><h3 id="definition-${group.id}">${escape(group.title)}</h3><p class="detail-description">${escape(group.desc)}</p>${principleList(group.principles,group.numbered)}${group.rule?`<p class="rule-note">${escape(group.rule)}</p>`:''}</section>`).join('')}`;
 }
 function renderSelection(){
  $$('[data-select]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.select===state.selected)));
@@ -90,7 +90,7 @@ function renderWire(){
  if(schematic){
   $('#focus-name').textContent='Focus Name';$('.focus-symbol').textContent='✳';
   $('.active').classList.remove('is-quiet');
-  $('#active-content').innerHTML='<span class="wireframe-spotlight"><i class="skeleton-line"></i><i class="skeleton-line"></i></span>';
+  $('#active-content').innerHTML='<span class="wireframe-spotlight"><i class="skeleton-line"></i><i class="skeleton-line"></i></span>'+window.FocusCTADemo.render(true);
   $('#persistent-content').innerHTML='<button class="wireframe-workspace" data-region="persistent" aria-label="查看 Persistent UI 定义"><span>信息与操作空间</span><i class="skeleton-line"></i><i class="skeleton-line"></i><i class="skeleton-line"></i></button>';
   delete $('.persistent').dataset.organization;$('#chat-label').textContent='Chat';renderSelection();return;
  }
@@ -99,7 +99,7 @@ function renderWire(){
  const m=store.snapshot(),v=Model.derive({...m,proposal:null}),e=Examples[m.id];
  $('#focus-name').textContent=state.example?e.name:'Focus Name';$('.focus-symbol').textContent=state.example?e.emoji:'✳';
  $('.active').classList.toggle('is-quiet',v.active.kind==='quiet');
- $('#active-content').innerHTML=v.active.kind==='quiet'?'<span class="active-placeholder"><span class="quiet-tag">Quiet</span></span>':`<span class="spotlight-text">${escape(v.active.message)}</span><button class="inline-action" data-resolve="true">${escape(v.active.action)}</button>`;
+ $('#active-content').innerHTML=v.active.kind==='quiet'?'<span class="active-placeholder"><span class="quiet-tag">Quiet</span></span>':`<span class="spotlight-text">${escape(v.active.message)}</span>${window.FocusCTADemo.render(false,m)}`;
  $('#persistent-content').innerHTML=m.schema.persistent.components.filter(c=>!c.hidden).map(c=>renderComponent(c,m,v)).join('');
  $('.persistent').dataset.organization=m.schema.organization;
  $('#chat-label').textContent=state.example?(m.id==='proposal'?'继续讨论求婚安排…':'继续讨论装修进度…'):'Chat';
@@ -132,7 +132,7 @@ function scenario(key){
  }else if(key==='attention'){
   if(state.caseId==='proposal'){store.patch('draftReady',true);store.patch('playbackReady',false);state.notice='模拟临近电影夜：Active UI 提醒安排试播。';}
   else{store.patch('kitchenReviewPending',true);state.selectedRoom='kitchen';state.notice='模拟橱柜安装前：Active UI 提醒复核厨房尺寸。';}
-  store.setAttention(true);
+  store.reevaluateAttention();
  }else if(key==='quiet'){store.resolveAttention();state.notice='已记录处理结果，Active UI 回到 Quiet。';}
  refresh();select({context:'persistent',chat:'chat',attention:'active',quiet:'active'}[key]);
 }
@@ -157,5 +157,7 @@ document.addEventListener('click',e=>{
 });
 document.addEventListener('keydown',e=>{const room=e.target.closest('[data-room]');if(room&&(e.key==='Enter'||e.key===' ')){e.preventDefault();selectRoom(room.dataset.room);}});
 window.addEventListener('hashchange',()=>select(location.hash.slice(1)||'overview'));
+window.FocusCTADemo.init({store,refresh,select,notice:message=>{state.notice=message;}});
+setInterval(()=>{const gate=store.current?.memory.state.attentionGate;if(state.example&&gate?.choice==='defer'&&gate.until<=Date.now()&&document.querySelector('.quiet-tag')&&!document.querySelector('#cta-chat').open)renderWire();},30000);
 openCase(state.caseId);refresh();const requested=normalizeRegion(location.hash.slice(1));select(sections[requested]||requested==='chat'?requested:'overview');
 })();

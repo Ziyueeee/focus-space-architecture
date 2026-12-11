@@ -41,7 +41,7 @@
     return items.map(block=>block.type==='paragraph'?plain(block.text):block.items.map((text,i)=>`${block.ordered?`${i+1}.`:'-'} ${plain(text)}`).join('\n')).join('\n\n');
   }
   function parse(markdown){
-    const sections={};let section=null,rule=null,header=[],footer=[];
+    const sections={};let section=null,group=null,rule=null,header=[],footer=[];
     function finishRule(){
       if(!rule)return;
       const content=blocks(rule.lines);
@@ -49,7 +49,7 @@
       const children=content.filter(b=>b.type==='list').flatMap(b=>b.items.map(text=>['',text]));
       const item=[rule.title,body];if(children.length)item.push(children);
       item.blocks=content;item.chat=rule.chat;
-      section.principles.push(item);rule=null;
+      (group||section).principles.push(item);rule=null;
     }
     function finishSection(){
       if(!section)return;
@@ -61,7 +61,7 @@
       section.desc=header.slice(header.findIndex(l=>l.trim())+1).join('\n').trim();
       if(footer.join('\n').trim())section.footer=footer.join('\n').trim();
       if(!section.desc||!section.rule||!section.principles.length)throw new Error(`分区 ${section.n} 内容不完整`);
-      section=null;header=[];footer=[];
+      section=null;group=null;header=[];footer=[];
     }
     for(const raw of String(markdown).replace(/^\uFEFF/,'').replace(/\r\n?/g,'\n').split('\n')){
       const line=raw.trim();
@@ -72,13 +72,17 @@
         continue;
       }
       if(!section)continue;
+      if(line==='### Active UI · CTA Rules'){
+        finishRule();group={id:'cta',title:'Active UI · CTA Rules',desc:'',principles:[],rule:'',numbered:true};
+        (section.groups ||= []).push(group);continue;
+      }
       if(line==='<!-- chat -->'){if(rule)rule.chat=true;continue;}
       if(/^<!--.*-->$/.test(line))continue;
-      const heading=line.match(/^###\s+(.+)$/);
+      const heading=line.match(group?/^####\s+(.+)$/:/^###\s+(.+)$/);
       if(heading){finishRule();rule={title:heading[1].replace(/^\d+[.)]\s+/,''),lines:[],chat:false};continue;}
       if(/^>\s?/.test(line)){
         finishRule();const text=line.replace(/^>\s?/,'').replace(/^\*\*(.+)\*\*$/,'$1');
-        section.rule+=(section.rule?'\n':'')+text;continue;
+        const target=group||section;target.rule+=(target.rule?'\n':'')+text;continue;
       }
       if(rule)rule.lines.push(raw);else if(!section.rule)header.push(raw);else footer.push(raw);
     }
