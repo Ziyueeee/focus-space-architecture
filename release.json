@@ -1,16 +1,15 @@
 {
-  "version": "v011",
+  "version": "v012",
   "releaseDate": "2026-12-11",
-  "summary": "Active UI 新增 CTA 交互、六条 CTA Rules 与交互图谱链接。",
+  "summary": "上传完整 Agent 交互规范，网页保留 v011 展示内容与交互。",
   "changes": [
-    "线框展示 CTA 层级，示例支持完成、带上下文协作、暂缓和关闭提醒。",
-    "新增六条 CTA Rules，明确 2–4 个 CTA、动作分类、层级、路由与状态同步。",
-    "Active UI 介绍增加交互图谱链接；规则与整组复制同步。",
-    "接入本地 UI SDK Button/Dialog，协作与清单生成仍为本地模拟。"
+    "PRINCIPLES.md 整理为 Agent 规范：范围与优先级、状态语义、决策流程、区域规则及正反例。",
+    "网页读取独立 presentation.json 快照，展示原则和整组复制与 v011 保持一致。",
+    "顶部原则文档入口继续打开更新后的 Agent MD。"
   ],
   "runtimeFiles": {
-    "PRINCIPLES.md": "7936f657f316173dff55a1255cb75bcbf0c8e71e523a73b6a9f587c18f0db81a",
-    "app.js": "8c068e66f6fafceacb56974db6e8d8fba6aeda7c03595c947d5e7566a32b6e94",
+    "PRINCIPLES.md": "0eead6d366ca21507273936ae6ad06ded884d9af64ae8578d104cbb079ae213c",
+    "app.js": "9f1c8cfd5efa33fddb67dc22ccea7e49f5a547f8c270f7e9fe20bd30cb2521fe",
     "cta-demo.js": "21ab1bcc9c3d7a073320281d8b130ed130194089fe9de3f87db9039ba25ca36f",
     "focus-model.js": "f82023b1e22f39198d6f6cc97e4d551a1c0f8a7b291bbda1c88056617173a0ae",
     "fonts/400.ttf": "49fc7a44a881a98f189b40798bf9b38ffea11108caf004a3e75eedb11a50019f",
@@ -19,12 +18,14 @@
     "generation/contract.js": "314d69bc860b81d3f5b172a8de80622c5a4f02c4c7f39b53649481beb2aa05ad",
     "generation/few-shot-examples.js": "3911fd37e7385e2c5551c2080780a25e05d542213e5ea95a8f90f965b56d3d3d",
     "generation/focus-schema.json": "417fc85790c232da402f9f812d16900598d7d53c7894ab393d26457435aa4e6d",
-    "index.html": "4fb0bb2e06675fbacc4d09a4d19ba4cf2188017d37cbccd4872c69ac05f2dcdc",
+    "index.html": "41f79a5b0f54cb6b42cb7054b5a2e106efc5e97c1dc13fa5ead94889302b7461",
     "natural-tokens.css": "a44bf68feb2a36a96e2fa759802eff84fb107c51c7fdfdac7ca4464c8586c467",
+    "presentation.json": "987b785dcc8bf6274e7cf82d7ac33eb5dbd0641ead6cdb5a5faf653143223aa8",
     "principles-markdown.js": "6e6ecf3e3c5bb08a24cd487881d2256310c717af9babb18c44844b44b8be0634",
     "renovation-view.js": "cc8958500a3789e3487af445160b323feb2ec48076cd0975c893de95d88471f3",
     "style.css": "92342329e5d753e17c69004fc0dd2181fc97da4daf8c7610edcae913ffffe9fc",
     "vendor/ui-sdk.css": "9756db74e3213c60d46950c88a3707782465c7f26d7871a133ba492e06e427a8",
     "vendor/ui-sdk.js": "48236acb676eff9361f4f256b4a7ff9d6429b50b287b5dec485228e8f9f8ede1"
-  }
+  },
+  "presentationVersion": "v011"
 }

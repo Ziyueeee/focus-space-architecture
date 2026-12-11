@@ -7,13 +7,18 @@ let sections;
 $('.workspace').setAttribute('aria-busy','true');
 $('.workspace').dataset.dsState='loading';
 try{
- const url=new URL('PRINCIPLES.md',location.href);url.searchParams.set('read',Date.now());
- sections=await Markdown.load(url.href);
- window.FOCUS_PRINCIPLES=sections; // Derived from Markdown; retained for existing inspection tools.
+ const url=new URL('presentation.json',location.href);url.searchParams.set('read',Date.now());
+ const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),10000);
+ try{
+  const response=await fetch(url,{cache:'no-store',signal:controller.signal});
+  if(!response.ok)throw new Error('展示内容读取失败');
+  const snapshot=await response.json();sections=Markdown.parse(snapshot.markdown);
+ }finally{clearTimeout(timeout);}
+ window.FOCUS_PRINCIPLES=sections;
 }catch(error){
  $('.workspace').dataset.dsState='error';
  $('.workspace').setAttribute('aria-busy','false');
- $('#detail').innerHTML='<div class="principles-error" role="alert"><h2 class="detail-title">原则暂时无法显示</h2><p>请检查网络或原则文档格式，再重新读取。</p><button class="text-button" id="retry-principles">重新读取</button></div>';
+ $('#detail').innerHTML='<div class="principles-error" role="alert"><h2 class="detail-title">原则暂时无法显示</h2><p>请稍后重新读取。</p><button class="text-button" id="retry-principles">重新读取</button></div>';
  $('#retry-principles').addEventListener('click',()=>location.reload());
  return;
 }
