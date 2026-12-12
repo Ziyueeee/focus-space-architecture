@@ -43,7 +43,7 @@ async function copyPrinciple(button){
 }
 let storage;try{storage=window.localStorage;}catch{/* Session-only mode remains usable. */}
 let store=new Model.FocusStore(storage);
-const state={selected:'overview',example:new URLSearchParams(location.search).get('view')==='example',caseId:['garden','renovation'].includes(new URLSearchParams(location.search).get('case'))?'renovation':'proposal',scenario:'',notice:'',selectedRoom:'living',error:''};
+const state={selected:'overview',example:new URLSearchParams(location.search).get('view')==='example',caseId:['garden','renovation'].includes(new URLSearchParams(location.search).get('case'))?'renovation':'proposal',anatomyGenUI:true,scenario:'',notice:'',selectedRoom:'living',error:''};
 function openCase(id){
  state.caseId=id;state.error='';
  try{store.open(id);}catch{state.error='保存的状态无法读取。请点「重置案例」显式重新生成。';}
@@ -55,9 +55,13 @@ function overviewRow(key){
 function overview(){
  return `<h2 class="detail-title">Focus Space</h2>${overviewRow('generation')}<div class="layer-list">${['active','persistent'].map(key=>`<div class="layer-group">${overviewRow(key)}</div>`).join('')}</div><div class="shared-context"><svg width="24" height="25" viewBox="0 0 24 25" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 4 16 4 16 0V5M4 12c0 4 16 4 16 0"/></svg><strong>Focus Memory · Context · State</strong></div>`;
 }
+function renderAnatomy(item){
+ const parts=[['01','Context','必需','当前情况 · 为何关注 · 下一步','context'],['02','GenUI','可选','辅助理解、判断与操作','genui'],['03','Actions','必需 · 2–4 CTA','提供明确的下一步','actions']];
+ return `<p>${Markdown.inline(item.blocks[0].text)}</p><div class="anatomy-map">${parts.map(([n,title,requirement,desc,id])=>`<div class="anatomy-row ${id==='genui'?'optional':''}" data-anatomy-part="${id}"><span class="anatomy-number">${n}</span><div><strong>${title}</strong><span>${desc}</span></div><span class="anatomy-requirement">${requirement}</span></div>`).join('')}</div><div class="context-clarity"><strong>Context Description · At-a-glance Clarity</strong><div><span>当前情况</span><b aria-hidden="true">→</b><span>为何关注</span><b aria-hidden="true">→</b><span>下一步</span></div><p>用 1–2 句话，让现状与可采取的行动一眼清楚。</p></div><ui-button><button class="anatomy-definition-toggle" data-cta="anatomy-details" aria-expanded="false" aria-controls="anatomy-definition">查看完整定义</button></ui-button><div id="anatomy-definition" hidden>${Markdown.renderBlocks(item.blocks.slice(1))}</div>`;
+}
 function principleList(items,numbered=false){
  const tag=numbered?'ol':'div',itemTag=numbered?'li':'div';
- return `<${tag} class="principles${numbered?' numbered':''}">${items.map(item=>`<${itemTag} class="principle"><h3>${Markdown.inline(item[0])}</h3>${Markdown.renderBlocks(item.blocks)}</${itemTag}>`).join('')}</${tag}>`;
+ return `<${tag} class="principles${numbered?' numbered':''}">${items.map(item=>`<${itemTag} class="principle"><h3>${Markdown.inline(item[0])}</h3>${item[0]==='Active UI Anatomy'?renderAnatomy(item):Markdown.renderBlocks(item.blocks)}</${itemTag}>`).join('')}</${tag}>`;
 }
 
 function structureDetail(key){
@@ -70,6 +74,7 @@ function renderSelection(){
  $('.active').classList.toggle('selected',state.selected==='active');
  $('.persistent').classList.toggle('selected',state.selected==='persistent');
  $('.workspace').dataset.dsState=state.selected;
+ $('.anatomy-controls').hidden=state.example||state.selected!=='active';
 }
 function renderDetail(){
  copyTexts=[];
@@ -95,7 +100,8 @@ function renderWire(){
  if(schematic){
   $('#focus-name').textContent='Focus Name';$('.focus-symbol').textContent='✳';
   $('.active').classList.remove('is-quiet');
-  $('#active-content').innerHTML='<span class="wireframe-spotlight"><i class="skeleton-line"></i><i class="skeleton-line"></i></span>'+window.FocusCTADemo.render(true);
+  $('#active-content').innerHTML=`<div class="anatomy-layer" data-anatomy-layer="context"><span class="anatomy-layer-title">Context <small>必需</small></span><span class="wireframe-spotlight"><i class="skeleton-line"></i><i class="skeleton-line"></i></span></div>${state.anatomyGenUI?'<div class="anatomy-layer optional" data-anatomy-layer="genui"><span class="anatomy-layer-title">GenUI <small>可选</small></span><div class="genui-diagram" aria-hidden="true"><i></i><i></i><i></i><span></span></div></div>':''}<div class="anatomy-layer" data-anatomy-layer="actions"><span class="anatomy-layer-title">Actions <small>必需 · 2–4 CTA</small></span>${window.FocusCTADemo.render(true)}</div>`;
+  const toggle=$('[data-cta=toggle-genui]');toggle.textContent=state.anatomyGenUI?'隐藏 GenUI':'显示 GenUI';toggle.setAttribute('aria-pressed',String(state.anatomyGenUI));
   $('#persistent-content').innerHTML='<button class="wireframe-workspace" data-region="persistent" aria-label="查看 Persistent UI 定义"><span>信息与操作空间</span><i class="skeleton-line"></i><i class="skeleton-line"></i><i class="skeleton-line"></i></button>';
   delete $('.persistent').dataset.organization;$('#chat-label').textContent='Chat';renderSelection();return;
  }
@@ -162,7 +168,7 @@ document.addEventListener('click',e=>{
 });
 document.addEventListener('keydown',e=>{const room=e.target.closest('[data-room]');if(room&&(e.key==='Enter'||e.key===' ')){e.preventDefault();selectRoom(room.dataset.room);}});
 window.addEventListener('hashchange',()=>select(location.hash.slice(1)||'overview'));
-window.FocusCTADemo.init({store,refresh,select,notice:message=>{state.notice=message;}});
+window.FocusCTADemo.init({store,refresh,select,toggleGenUI:()=>{state.anatomyGenUI=!state.anatomyGenUI;renderWire();},toggleAnatomyDetails:()=>{const box=$('#anatomy-definition'),button=$('[data-cta=anatomy-details]');if(box){box.hidden=!box.hidden;button.setAttribute('aria-expanded',String(!box.hidden));button.textContent=box.hidden?'查看完整定义':'收起完整定义';}},notice:message=>{state.notice=message;}});
 setInterval(()=>{const gate=store.current?.memory.state.attentionGate;if(state.example&&gate?.choice==='defer'&&gate.until<=Date.now()&&document.querySelector('.quiet-tag')&&!document.querySelector('#cta-chat').open)renderWire();},30000);
 openCase(state.caseId);refresh();const requested=normalizeRegion(location.hash.slice(1));select(sections[requested]||requested==='chat'?requested:'overview');
 })();

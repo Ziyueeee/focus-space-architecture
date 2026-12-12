@@ -1,16 +1,18 @@
 {
-  "version": "v013",
+  "version": "v014",
   "releaseDate": "2026-12-12",
-  "summary": "Agent MD 明确“原则即 Rules”，区分规则、Experience Patterns 和 Examples。",
+  "summary": "网页新增 Active UI Anatomy 可视化，发布完整 Anatomy Agent 规范。",
   "changes": [
-    "新增 A0“原则即 Rules”，明确原则是生成和运行 Focus 时应遵循的行为规范。",
-    "解释 Rules、Experience Patterns 与 Examples 的关系，保留必须／默认／按需的约束强度。",
-    "网页仍使用 v011 展示快照，讲解、交互及整组复制保持不变。"
+    "展示 Context 必需、GenUI 可选、Actions 必需的三段结构及 2–4 个 CTA。",
+    "右侧线框新增 GenUI 显示／隐藏切换，左侧结构图支持查看完整定义。",
+    "补充 Context Description：当前情况、为何关注、下一步；描述与 CTA 形成语义闭环。",
+    "Active UI 规则与整组复制同步 Anatomy；其他三组讲解继续沿用原内容。",
+    "上传最新版 Agent MD，并同步 focus-generation 技能。"
   ],
   "runtimeFiles": {
-    "PRINCIPLES.md": "42f5f2ac26f47ab222f4eb7c8edc1d271727bf592b3d38d420b7ee81831d41bb",
-    "app.js": "9f1c8cfd5efa33fddb67dc22ccea7e49f5a547f8c270f7e9fe20bd30cb2521fe",
-    "cta-demo.js": "21ab1bcc9c3d7a073320281d8b130ed130194089fe9de3f87db9039ba25ca36f",
+    "PRINCIPLES.md": "23118bc037161f2ba9ce4cd0e02cbe9433de41306fd3b5d6d8d2f4c5ce9912ff",
+    "app.js": "dc7365053f63fb73de0043ee591f6bbe90798948dc535e3c126716d121d90421",
+    "cta-demo.js": "0dec7f25d994f12fa8e288049092ae4c4924a93cb6282402acb33d47b5c4d4eb",
     "focus-model.js": "f82023b1e22f39198d6f6cc97e4d551a1c0f8a7b291bbda1c88056617173a0ae",
     "fonts/400.ttf": "49fc7a44a881a98f189b40798bf9b38ffea11108caf004a3e75eedb11a50019f",
     "fonts/500.ttf": "9c0558d1843443aac9c713fa6fbce18b18bda4fdd4a5491f79e519496f89cfc8",
@@ -18,14 +20,14 @@
     "generation/contract.js": "314d69bc860b81d3f5b172a8de80622c5a4f02c4c7f39b53649481beb2aa05ad",
     "generation/few-shot-examples.js": "3911fd37e7385e2c5551c2080780a25e05d542213e5ea95a8f90f965b56d3d3d",
     "generation/focus-schema.json": "417fc85790c232da402f9f812d16900598d7d53c7894ab393d26457435aa4e6d",
-    "index.html": "c0d68219378b3570ee88e163d5499171608dfa69104f7f871562ad4352c23d24",
+    "index.html": "bd44713bdbbdb4b2f94b799d587ee2564b9e092c1806684bb343bef51b39db4a",
     "natural-tokens.css": "a44bf68feb2a36a96e2fa759802eff84fb107c51c7fdfdac7ca4464c8586c467",
-    "presentation.json": "987b785dcc8bf6274e7cf82d7ac33eb5dbd0641ead6cdb5a5faf653143223aa8",
+    "presentation.json": "36f1219b886274b31890916b12f6be496ff52e3a3d954e4054e1d6aa08bc87b8",
     "principles-markdown.js": "6e6ecf3e3c5bb08a24cd487881d2256310c717af9babb18c44844b44b8be0634",
     "renovation-view.js": "cc8958500a3789e3487af445160b323feb2ec48076cd0975c893de95d88471f3",
-    "style.css": "92342329e5d753e17c69004fc0dd2181fc97da4daf8c7610edcae913ffffe9fc",
+    "style.css": "c7467d1cb60fa62d05aadaab8467d3ebccaa0e78d62bca52240155a533592a8d",
     "vendor/ui-sdk.css": "9756db74e3213c60d46950c88a3707782465c7f26d7871a133ba492e06e427a8",
     "vendor/ui-sdk.js": "48236acb676eff9361f4f256b4a7ff9d6429b50b287b5dec485228e8f9f8ede1"
   },
-  "presentationVersion": "v011"
+  "presentationVersion": "v014"
 }

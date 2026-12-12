@@ -2,9 +2,9 @@
 
 可交互的 Focus Space 架构与生成原则 demo。
 
-发布版本：**v013 · 2026-12-12**
+发布版本：**v014 · 2026-12-12**
 
-Agent 交互规范已重组；网页讲解内容保持 v011 展示快照。
+Agent 交互规范已重组；网页展示已更新 Active UI Anatomy，其他三组讲解沿用原内容。
 
 发布约定：仅在用户明确要求上线时提交并推送；本地编辑不自动发布。
 
@@ -18,7 +18,14 @@ SDK 版本、样式作用范围和重建方式见 [vendor/README.md](vendor/READ
 
 [查看原则文档](PRINCIPLES.md) · [直接编辑](https://github.com/Ziyueeee/focus-space-architecture/edit/main/PRINCIPLES.md)
 
-`PRINCIPLES.md` 是面向 Agent 的完整交互规范；网页读取 `presentation.json` 中的 v011 讲解快照。修改规范不自动改变展示内容。以后明确更新网页时再生成展示快照，明确要求上线后才提交并推送。完整说明见规范 F 节。
+`PRINCIPLES.md` 是面向 Agent 的完整交互规范；网页读取 `presentation.json` 中的 v014 讲解快照。修改规范不自动改变展示内容。以后明确更新网页时再生成展示快照，明确要求上线后才提交并推送。完整说明见规范 F 节。
+
+## v014 · 2026-12-12
+
+- 展示 Context 必需、GenUI 可选、Actions 必需的三段结构及 2–4 个 CTA。
+- 右侧线框新增 GenUI 显示／隐藏切换，左侧结构图支持查看完整定义。
+- Active UI 规则与整组复制同步 Anatomy；其他三组讲解继续沿用原内容。
+- 上传最新版 Agent MD，并同步 focus-generation 技能。
 
 ## v013 · 2026-12-12
 
@@ -79,3 +86,5 @@ SDK 版本、样式作用范围和重建方式见 [vendor/README.md](vendor/READ
 ## 发布
 
 使用 GitHub Pages 从 `main` 根目录发布。每次上线同步页面版本、`release.json` 和此版本说明。代码发布时的文件 SHA-256 记录在 `release.json`；之后直接编辑 Markdown 的内容修订可在 GitHub 文件历史中追溯。
+
+- 补充 Context Description：当前情况、为何关注、下一步；以 1–2 句形成描述与 CTA 的语义闭环。

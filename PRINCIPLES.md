@@ -1,12 +1,12 @@
 # Focus Space · Agent 交互规范
 
-文档修订：2026-12-12；配套发布版本：v013。适用对象：生成和运行 Focus 的 Agent，以及实现其交互的设计、开发 Agent。
+文档修订：2026-12-12；配套发布版本：v014。适用对象：生成和运行 Focus 的 Agent，以及实现其交互的设计、开发 Agent。
 
 本文件是 Focus 交互行为的规范来源。它约束界面生成、交互路由、状态更新、注意力管理和协作接续。阅读顺序：A 适用规则 → B 共享语义 → C 决策流程 → D 分区域规则 → E 示例与检查。
 
 [给同事看的交互 Demo](https://ziyueeee.github.io/focus-space-architecture/) · [Active UI 交互图谱](https://ziyueeee.github.io/active-ui-wireframes/)
 
-网页当前展示 v011 的讲解快照，读取 `presentation.json`；本文件面向 Agent，可以比网页详细。网页内容或示例不能覆盖本文件的行为规则。修改本文件不自动改变网页讲解，也不构成发布指令。当前 Demo 的本地模拟不证明真实 Runtime 已具备工具、后台任务或跨 Focus 调度能力。
+网页当前展示 v014 的讲解快照（在 v011 基础上更新 Active UI Anatomy），读取 `presentation.json`；本文件面向 Agent，可以比网页详细。网页内容或示例不能覆盖本文件的行为规则。修改本文件不自动改变网页讲解，也不构成发布指令。当前 Demo 的本地模拟不证明真实 Runtime 已具备工具、后台任务或跨 Focus 调度能力。
 
 ## A · 适用范围与规则优先级
 
@@ -50,7 +50,7 @@
 ### A4. 当前已统一的口径
 
 - **Active UI 价值**：普通信息优先静默更新；用户明确等待的结果、重要变化、需要核验的异常可以值得关注，不必为了生成卡片再制造任务。
-- **CTA 数量**：需要采纳或拒绝的建议卡通常提供 2–4 个有实际价值的可见操作，明确保留拒绝入口。事实通知、结果、输入和进度按目的提供操作，可以少于两个；不能为了凑数量增加无效选项。见 D 的 CTA Rules。
+- **Anatomy 与 CTA 数量**：每个 Active UI 必须包含 Context 和 Actions，GenUI 按需生成；每个 Active UI 提供 2–4 个有意义的 CTA。卡片目的决定操作内容与层级，不改变数量要求。无法形成有实际价值的操作组合时，优先更新已有 Persistent UI 或保持 Quiet，不凑无效选项。见 D 的 Active UI Anatomy 与 CTA Rules。
 - **连续推进**：同一次已授权意图所需的保存、回显与同步可以连贯完成。下一项独立决定或新授权不得因为当前动作完成而自动获得。
 - **返回与恢复**：优先恢复原对象、草稿、选择和位置；对象已失效时返回有效详情或所属 Focus，不再次执行旧动作。
 - **阶段与结构**：阶段变化首先更新现有组件内容和状态；需要新增、移除或重组组件时，仍遵循用户控制原则。
@@ -216,6 +216,65 @@
 
 [查看 Active UI 交互图谱](https://ziyueeee.github.io/active-ui-wireframes/)
 
+### Active UI Anatomy
+
+Active UI 采用统一的三段式结构，根据当前 Context 和用户意图动态生成内容。
+
+**1. Context — Required**
+
+简洁描述当前状态、重要变化、待解决的问题或推进建议，帮助用户快速理解为什么此刻需要关注该事项。
+
+- 优先呈现与下一步操作直接相关的信息。
+- 不重复展示无关的 Focus Context。
+- 根据内容需要生成标题及补充描述。
+
+**Context Description · At-a-glance Clarity**
+
+Active UI 的描述应简洁、具体且具有独立可理解性，使用户一眼理解：
+
+- **Current Situation：** 当前是什么状态、发生了什么变化，或存在什么待解决的问题。
+- **Relevance：** 为什么这件事值得此刻关注。
+- **Next Step：** 接下来可以做什么，以及需要用户做出什么决定。
+
+**Generation Rules**
+
+- 优先呈现关键事实和具体变化，而非泛泛描述或抽象建议。
+- 直接表达当前状态与下一步行动之间的关系。
+- 利用已有 Context，包含必要的人物、时间、地点、对象等关键信息。
+- 不要求用户依赖历史 Chat 或其他页面才能理解当前内容。
+- 描述与 CTA 应形成完整的语义闭环，用户能够预判点击后的结果。
+- 避免重复 GenUI 已清晰表达的信息，以及 CTA 已明确表达的操作。
+- 优先使用 1–2 句自然、简洁的语言，不为满足固定结构而增加冗余描述。
+
+Make the current situation and the next possible action immediately clear.
+
+**2. GenUI — Optional**
+
+根据用户的理解、判断及操作需求，生成适合当前情境的可视化内容或交互组件。
+
+- 支持地图、图表、消息预览、内容比较、选择器、Slider 等组件。
+- 数据可来自 Focus Memory、Tools、Artifacts、计算结果及用户输入。
+- 支持直接操作及动态反馈，必要时根据用户操作更新 GenUI。
+- 优先参考适用的 Experience Patterns。
+- 当文字与 CTA 足以完成交互时，省略 GenUI 区域。
+
+**3. Actions — Required**
+
+根据当前 Context 和用户可能的意图，生成具有明确结果的下一步操作。
+
+- 每个 Active UI 提供 2–4 个有意义的 CTA。
+- 遵循 CTA Classification、Action Composition、Action Hierarchy 及 Intent-based Routing 规则。
+- 确保用户拥有推进、进一步协作或暂不处理的合理选择。
+
+**Composition Principles**
+
+- 采用统一 Anatomy，而非固定的领域卡片模板。
+- Context、GenUI 和 Actions 围绕同一个沟通目的组织，形成完整的交互闭环。
+- 根据内容自然适配高度，不为填充区域而生成不必要的内容。
+- 支持根据用户操作和 State 变化动态更新各区域。
+
+Understand the context. Support the decision. Enable the action.
+
 ### Attention-driven
 
 由 Agent 判断当前最值得用户关注的内容，而非展示所有未完成事项。Active UI 的目的是降低用户主动寻找信息和判断下一步行动的成本，而非将所有待处理事项交给用户。
@@ -262,11 +321,11 @@ Active UI 不限制用户的操作顺序，用户仍可通过 Persistent UI 或 
 
 ### Action Composition
 
-根据 Active UI 的沟通目的决定是否需要交互，以及采用何种交互形式。
+根据 Active UI 的沟通目的决定操作内容与交互形式，遵循统一 Anatomy：Context 与 Actions 必需，GenUI 按需。
 
 选项应基于已有 Context，具有明确、不同且有实际价值的用户意图。避免重复询问、模糊选项及不必要的选择，使用户能够预判操作结果。
 
-根据卡片目的决定 CTA。主动建议提供采纳与明确拒绝。通知、结果、事实补充和执行进度使用各自所需的操作，具体分类、数量、层级与路由遵循下方 CTA Rules。
+根据卡片目的生成 2–4 个有意义的 CTA。主动建议提供采纳与明确拒绝；通知、结果、事实补充和执行进度按目的选择有效操作，具体分类、数量、层级与路由遵循下方 CTA Rules。
 
 ### Experience Pattern-guided Generation
 
@@ -327,8 +386,8 @@ CTA 根据用户意图分为 Content Actions 和 Attention Actions。
 
 #### 3. CTA Quantity & Composition
 
-- 需要采纳或拒绝的建议卡通常提供 2–4 个有实际价值的可见 CTA，采纳和拒绝均在卡片上可见。
-- 通知与结果可以纯展示或提供查看、「知道了」。补充信息提供输入或选择。执行中按工作能力提供进度、停止或取消。
+- 每个 Active UI 提供 2–4 个有意义的可见 CTA。需要采纳或拒绝的建议卡，采纳和拒绝均在卡片上可见。
+- 通知与结果可提供查看、知悉等有效操作；补充信息提供输入或选择；执行中按工作能力提供进度、停止或取消。均遵循 Actions 必需及 2–4 个 CTA 的要求，不生成没有实际价值的操作。
 - 根据已有 Context 覆盖当前情境下具有实际价值的用户意图，确保用户拥有直接推进、进一步协作或暂不处理的合理入口。
 - 用户始终拥有不推进当前事项的选择。
 - 不强制同时提供所有 Action 类型，不为满足数量要求生成重复、无效或语义模糊的选项。
@@ -583,7 +642,7 @@ Direct when sufficient. Conversational when needed. Continuous beyond Chat.
 - 成功是否有实际证据？结果更新哪个原对象？多次点击、重开与重试是否会重复执行？
 - 选择、草稿、主动清空、历史依据、工作和成果版本能否恢复？返回是否保留原位置？
 - 保存、呈现、Focus 内提醒、首页可见性及排序是否分别判断？是否只呈现一个 Spotlight？
-- CTA 是否符合卡片目的，有可理解的后果和退出选择，且没有为了数量凑操作？
+- Active UI 是否采用 Context 必需、GenUI 可选、Actions 必需的统一 Anatomy？2–4 个 CTA 是否符合卡片目的，有可理解的后果和退出选择，且没有为了数量凑操作？
 - 已知信息是否立即显示，加载是否局部且真实？结果、同步回执与失败重试是否清楚？
 - 没有新的独立触发时，本轮完成后是否允许 Quiet？演示控制或等待时长是否被误当作用户授权？
 
@@ -592,8 +651,8 @@ Direct when sufficient. Conversational when needed. Continuous beyond Chat.
 ### F1. 单一规范与展示快照
 
 - **Agent 读本文件全文**，不只读取 00–03，也不把网页文案当作最新行为规范。A–C 定义共用边界，D 细化各区域，E 验证应用结果。
-- **网页读取 `presentation.json`**。这是当前给同事看的 v011 展示快照及其来源哈希，由原 Markdown 生成；不是第二份应独立维护的交互规范。
-- 本轮只重组规范并隔离展示来源，网页的定义、原则、按钮和整组复制保留当前展示内容。因 Agent 规范已进一步细化，网页讲解快照与完整规范暂时不逐字一致。
+- **网页读取 `presentation.json`**。这是当前给同事看的 v014 展示快照及其来源哈希，由原 Markdown 生成；不是第二份应独立维护的交互规范。
+- v014 按用户要求将 Active UI Anatomy 与相关 CTA 口径加入展示快照，以三段结构图和可选 GenUI 切换说明组成。其他三组讲解沿用 v011 内容；Agent 完整规范继续独立维护。
 - 以后需要更新网页讲解时，明确选择要展示的内容并重新生成快照，检查实际界面和复制内容；不直接把 Agent 的全部内部决策说明塞进展示页。
 - 顶部「原则文档」继续指向本文件。展示快照是否同步更新和是否上线分别判断；只有用户明确要求发布时才提交并推送，不因修改 MD 自动发布。
 

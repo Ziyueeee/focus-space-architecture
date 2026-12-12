@@ -12,7 +12,7 @@ function init(options){
   if(el.dataset.bound)return;el.dataset.bound='true';
   el.addEventListener('action',event=>{const task=run(el.querySelector('button').dataset.cta,el).catch(()=>{host.notice('操作未完成，请重试。');document.querySelector('#announcer').textContent='操作未完成，请重试。';});event.detail.waitUntil(task);});
  });
- new MutationObserver(bind).observe(document.querySelector('.phone'),{childList:true,subtree:true});bind();
+ new MutationObserver(bind).observe(document.querySelector('.workspace'),{childList:true,subtree:true});bind();
  window.FocusCTA={run:id=>run(id),snapshot:()=>host.store.snapshot()};
 }
 function render(schematic,model){
@@ -34,6 +34,8 @@ function openChat(trigger){
  save();renderSession();document.querySelector('.app-viewport').inert=true;document.querySelector('#cta-chat').open=true;
 }
 async function run(id,trigger){
+ if(id==='toggle-genui'){host.toggleGenUI();return;}
+ if(id==='anatomy-details'){host.toggleAnatomyDetails();return;}
  if(id==='rules'){host.select('active');document.querySelector('#definition-cta')?.scrollIntoView({block:'nearest'});return;}
  const oldId=host.store.snapshot().id;
  if(id==='collaborate'){openChat(trigger);return;}
