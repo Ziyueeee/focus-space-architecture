@@ -1,14 +1,14 @@
 {
-  "version": "v012",
-  "releaseDate": "2026-12-11",
-  "summary": "上传完整 Agent 交互规范，网页保留 v011 展示内容与交互。",
+  "version": "v013",
+  "releaseDate": "2026-12-12",
+  "summary": "Agent MD 明确“原则即 Rules”，区分规则、Experience Patterns 和 Examples。",
   "changes": [
-    "PRINCIPLES.md 整理为 Agent 规范：范围与优先级、状态语义、决策流程、区域规则及正反例。",
-    "网页读取独立 presentation.json 快照，展示原则和整组复制与 v011 保持一致。",
-    "顶部原则文档入口继续打开更新后的 Agent MD。"
+    "新增 A0“原则即 Rules”，明确原则是生成和运行 Focus 时应遵循的行为规范。",
+    "解释 Rules、Experience Patterns 与 Examples 的关系，保留必须／默认／按需的约束强度。",
+    "网页仍使用 v011 展示快照，讲解、交互及整组复制保持不变。"
   ],
   "runtimeFiles": {
-    "PRINCIPLES.md": "0eead6d366ca21507273936ae6ad06ded884d9af64ae8578d104cbb079ae213c",
+    "PRINCIPLES.md": "42f5f2ac26f47ab222f4eb7c8edc1d271727bf592b3d38d420b7ee81831d41bb",
     "app.js": "9f1c8cfd5efa33fddb67dc22ccea7e49f5a547f8c270f7e9fe20bd30cb2521fe",
     "cta-demo.js": "21ab1bcc9c3d7a073320281d8b130ed130194089fe9de3f87db9039ba25ca36f",
     "focus-model.js": "f82023b1e22f39198d6f6cc97e4d551a1c0f8a7b291bbda1c88056617173a0ae",
@@ -18,7 +18,7 @@
     "generation/contract.js": "314d69bc860b81d3f5b172a8de80622c5a4f02c4c7f39b53649481beb2aa05ad",
     "generation/few-shot-examples.js": "3911fd37e7385e2c5551c2080780a25e05d542213e5ea95a8f90f965b56d3d3d",
     "generation/focus-schema.json": "417fc85790c232da402f9f812d16900598d7d53c7894ab393d26457435aa4e6d",
-    "index.html": "41f79a5b0f54cb6b42cb7054b5a2e106efc5e97c1dc13fa5ead94889302b7461",
+    "index.html": "c0d68219378b3570ee88e163d5499171608dfa69104f7f871562ad4352c23d24",
     "natural-tokens.css": "a44bf68feb2a36a96e2fa759802eff84fb107c51c7fdfdac7ca4464c8586c467",
     "presentation.json": "987b785dcc8bf6274e7cf82d7ac33eb5dbd0641ead6cdb5a5faf653143223aa8",
     "principles-markdown.js": "6e6ecf3e3c5bb08a24cd487881d2256310c717af9babb18c44844b44b8be0634",

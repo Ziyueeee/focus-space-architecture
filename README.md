@@ -2,7 +2,7 @@
 
 可交互的 Focus Space 架构与生成原则 demo。
 
-发布版本：**v012 · 2026-12-11**
+发布版本：**v013 · 2026-12-12**
 
 Agent 交互规范已重组；网页讲解内容保持 v011 展示快照。
 
@@ -19,6 +19,12 @@ SDK 版本、样式作用范围和重建方式见 [vendor/README.md](vendor/READ
 [查看原则文档](PRINCIPLES.md) · [直接编辑](https://github.com/Ziyueeee/focus-space-architecture/edit/main/PRINCIPLES.md)
 
 `PRINCIPLES.md` 是面向 Agent 的完整交互规范；网页读取 `presentation.json` 中的 v011 讲解快照。修改规范不自动改变展示内容。以后明确更新网页时再生成展示快照，明确要求上线后才提交并推送。完整说明见规范 F 节。
+
+## v013 · 2026-12-12
+
+- 新增 A0“原则即 Rules”，明确原则是生成和运行 Focus 时应遵循的行为规范。
+- 解释 Rules、Experience Patterns 与 Examples 的关系，保留必须／默认／按需的约束强度。
+- 网页仍使用 v011 展示快照，讲解、交互及整组复制保持不变。
 
 ## v012 · 2026-12-11
 
