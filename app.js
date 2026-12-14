@@ -3,7 +3,8 @@
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const escape=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const Markdown=window.FocusPrinciplesMarkdown, Model=window.FocusModel, Examples=window.FocusExamples;
-let sections;
+const I18n=window.FocusI18n;
+let sections,localizedSections;
 $('.workspace').setAttribute('aria-busy','true');
 $('.workspace').dataset.dsState='loading';
 try{
@@ -12,7 +13,12 @@ try{
  try{
   const response=await fetch(url,{cache:'no-store',signal:controller.signal});
   if(!response.ok)throw new Error('展示内容读取失败');
-  const snapshot=await response.json();sections=Markdown.parse(snapshot.markdown);
+  const snapshot=await response.json();
+  const englishURL=new URL('locales/presentation.en.md',location.href);englishURL.searchParams.set('read',Date.now());
+  const english=await fetch(englishURL,{cache:'no-store',signal:controller.signal});
+  if(!english.ok)throw new Error('English presentation could not be loaded');
+  localizedSections={zh:Markdown.parse(snapshot.markdown),en:Markdown.parse(await english.text())};
+  sections=localizedSections[I18n.locale];
  }finally{clearTimeout(timeout);}
  window.FOCUS_PRINCIPLES=sections;
 }catch(error){
@@ -124,7 +130,7 @@ function renderScenario(){
  if(state.error){$('#scenario-detail').textContent=state.error;return;}
  $('#scenario-detail').innerHTML=`<div class="scenario-copy">${escape(state.notice||store.snapshot().goal)}</div>`;
 }
-function route(){const url=new URL(location.href);url.searchParams.set('case',state.caseId);url.searchParams.set('view',state.example?'example':'wireframe');url.hash=state.selected;history.replaceState(null,'',url);}
+function route(){const url=new URL(location.href);url.searchParams.set('case',state.caseId);url.searchParams.set('view',state.example?'example':'wireframe');url.hash=state.selected;url.searchParams.set('lang',I18n.locale);history.replaceState(null,'',url);}
 function select(key,scroll=false){
  key=normalizeRegion(key);
  if(key!=='overview'&&key!=='chat'&&!sections[key])return;
@@ -162,13 +168,21 @@ document.addEventListener('click',e=>{
  else if(b.dataset.roomProgress){const room=Model.derive(store.snapshot()).scene.items.find(r=>r.id===b.dataset.roomProgress);const value=Math.max(0,Math.min(100,(room.progress??0)+Number(b.dataset.step)));store.updateRoom(room.id,value,'direct');state.notice=`${room.name}装修进度已更新为 ${value}%`;refresh();$(`[data-room-progress="${room.id}"][data-step="${b.dataset.step}"]`)?.focus({preventScroll:true});}
  else if(b.dataset.resolve)scenario('quiet');
  else if(b.id==='reset-button')reset();
- else if(b.id==='theme-button'){const dark=document.documentElement.dataset.theme!=='dark';document.documentElement.dataset.theme=dark?'dark':'light';b.setAttribute('aria-label',dark?'切换浅色主题':'切换深色主题');}
- else if(b.id==='about-button')$('#about-dialog').showModal();
+  else if(b.id==='about-button')$('#about-dialog').showModal();
  else if(b.classList.contains('close-dialog'))$('#about-dialog').close();
 });
 document.addEventListener('keydown',e=>{const room=e.target.closest('[data-room]');if(room&&(e.key==='Enter'||e.key===' ')){e.preventDefault();selectRoom(room.dataset.room);}});
 window.addEventListener('hashchange',()=>select(location.hash.slice(1)||'overview'));
 window.FocusCTADemo.init({store,refresh,select,toggleGenUI:()=>{state.anatomyGenUI=!state.anatomyGenUI;renderWire();},toggleAnatomyDetails:()=>{const box=$('#anatomy-definition'),button=$('[data-cta=anatomy-details]');if(box){box.hidden=!box.hidden;button.setAttribute('aria-expanded',String(!box.hidden));button.textContent=box.hidden?'查看完整定义':'收起完整定义';}},notice:message=>{state.notice=message;}});
+I18n.onChange=()=>{
+ const scroll=$('.explanation').scrollTop,expanded=$('#anatomy-definition')?.hidden===false;
+ sections=localizedSections[I18n.locale];window.FOCUS_PRINCIPLES=sections;
+ renderDetail();refresh();route();
+ if(expanded){$('#anatomy-definition').hidden=false;const b=$('[data-cta=anatomy-details]');b.setAttribute('aria-expanded','true');b.textContent='收起完整定义';}
+ $('.explanation').scrollTop=scroll;I18n.apply();
+};
+$('#language-control').disabled=false;
+$('#language-control').addEventListener('action',()=>I18n.setLocale(I18n.locale==='zh'?'en':'zh'));
 setInterval(()=>{const gate=store.current?.memory.state.attentionGate;if(state.example&&gate?.choice==='defer'&&gate.until<=Date.now()&&document.querySelector('.quiet-tag')&&!document.querySelector('#cta-chat').open)renderWire();},30000);
 openCase(state.caseId);refresh();const requested=normalizeRegion(location.hash.slice(1));select(sections[requested]||requested==='chat'?requested:'overview');
 })();

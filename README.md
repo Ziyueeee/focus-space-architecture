@@ -2,7 +2,7 @@
 
 可交互的 Focus Space 架构与生成原则 demo。
 
-发布版本：**v014 · 2026-12-12**
+发布版本：**v015 · 2026-12-14**
 
 Agent 交互规范已重组；网页展示已更新 Active UI Anatomy，其他三组讲解沿用原内容。
 
@@ -19,6 +19,16 @@ SDK 版本、样式作用范围和重建方式见 [vendor/README.md](vendor/READ
 [查看原则文档](PRINCIPLES.md) · [直接编辑](https://github.com/Ziyueeee/focus-space-architecture/edit/main/PRINCIPLES.md)
 
 `PRINCIPLES.md` 是面向 Agent 的完整交互规范；网页读取 `presentation.json` 中的 v014 讲解快照。修改规范不自动改变展示内容。以后明确更新网页时再生成展示快照，明确要求上线后才提交并推送。完整说明见规范 F 节。
+
+## 中英文维护
+
+后续默认只修改中文；英文保持既有版本，只有用户明确要求同步英文时才更新。单独要求发布不代表同步翻译。具体约定见 [AGENTS.md](AGENTS.md)。
+
+## v015 · 2026-12-14
+
+- 右上角颜色模式按钮替换为中 / EN 切换，记住语言选择并支持语言链接。
+- 原则全文、Anatomy、线框、示例、协作及复制内容支持双语。
+- 切换保留当前区域、展开状态和共享数据。
 
 ## v014 · 2026-12-12
 
